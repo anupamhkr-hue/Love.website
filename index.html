@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💕</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  background: #ffe6f0;
+  overflow: hidden;
+}
+
+/* Typing Text */
+#intro {
+  font-size: 32px;
+  color: #ff4d88;
+  margin-top: 150px;
+}
+
+/* Hidden second screen */
+#main {
+  display: none;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#no {
+  background-color: #ff4d4d;
+  color: white;
+  position: absolute;
+}
+
+img {
+  width: 200px;
+  margin: 20px;
+}
+
+/* Hearts animation */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: red;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-800px);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Typing intro -->
+<h1 id="intro"></h1>
+
+<!-- Main content -->
+<div id="main">
+  <h1>Do you love me? 💕</h1>
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <br>
+  <button id="yes" onclick="yesClicked()">Yes 😍</button>
+  <button id="no" onmouseover="moveNo()">No 😢</button>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Typing effect
+let text = "Heyy Súmmú my love 💖";
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("intro").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 80);
+  } else {
+    setTimeout(showMain, 1000);
+  }
+}
+
+function showMain() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "block";
+}
+
+// Yes click
+function yesClicked() {
+  document.body.innerHTML = "<h1>Yayyy 😍 I love you sooo much 💕</h1>";
+}
+
+// No button run away
+function moveNo() {
+  let x = Math.random() * window.innerWidth;
+  let y = Math.random() * window.innerHeight;
+  let noBtn = document.getElementById("no");
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// Heart animation
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+
+// Start typing
+typeEffect();
+</script>
+
+</body>
+</html>
